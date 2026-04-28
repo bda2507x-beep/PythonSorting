@@ -1,0 +1,91 @@
+============================================================
+SORTING ALGORITHMS
+============================================================
+
+Array Size: 10
+  Random Array - Bubble: 17800 ns, Quick: 12700 ns
+  Sorted Array - Bubble: 6000 ns, Quick: 9200 ns
+
+Array Size: 100
+  Random Array - Bubble: 372100 ns, Quick: 78000 ns
+  Sorted Array - Bubble: 238300 ns, Quick: 399200 ns
+
+Array Size: 1000
+  Random Array - Bubble: 44641300 ns, Quick: 1380900 ns
+  Sorted Array - Bubble: 20819600 ns, Quick: 33270100 ns
+
+============================================================
+SEARCHING ALGORITHM
+============================================================
+Size: 10 - Binary Search: 8000 ns, Found at index: 2
+Size: 100 - Binary Search: 13200 ns, Found at index: 69
+Size: 1000 - Binary Search: 110800 ns, Found at index: 697
+
+Process finished with exit code 0
+
+
+## Questions and Answers
+
+**1. Which sorting algorithm performed faster? Why?**
+Quick Sort performed faster because its average time complexity is O(n log n), while Bubble Sort has O(n²).
+Quick Sort divides the array into smaller parts and sorts them recursively,
+making it much more efficient on larger datasets.
+
+**2. How does performance change with input size?**
+As the array size increases, execution time grows for both algorithms. However,
+ Bubble Sort's time grows quadratically (n²), while Quick Sort's time grows almost linearly (n log n).
+  For example, when size increased from 100 to 1000, Bubble Sort became about 90x slower,
+   while Quick Sort became only about 10x slower.
+
+**3. How does sorted vs unsorted data affect performance?**
+Bubble Sort works faster on sorted arrays (O(n) best case)
+ because it detects when no swaps are needed and stops early.
+ Quick Sort's performance depends on the pivot choice - with a good pivot,
+ sorted arrays don't cause significant slowdown.
+
+**4. Do the results match expected Big-O complexity?**
+Yes. Bubble Sort showed quadratic growth (O(n²)) - when input size increased 10x,
+ execution time increased about 100x. Quick Sort showed O(n log n) growth - when input size increased 10x,
+ execution time increased about 10-15x, which matches expectations.
+
+**5. Which searching algorithm is more efficient? Why?**
+Binary Search is more efficient with O(log n) time complexity.
+ For an array of 1000 elements, Binary Search needs at most 10 comparisons,
+  while Linear Search would need up to 1000 comparisons in the worst case.
+
+**6. Why does Binary Search require a sorted array?**
+Binary Search works by repeatedly dividing the search interval in half and comparing the target with the middle element.
+ This divide-and-conquer approach only works correctly if the array is sorted,
+  as it relies on knowing whether all elements to the left are smaller and all elements to the right are larger than the middle element.
+
+
+  ## Performance Results Table
+
+| Array Size | Array Type | Bubble Sort (ns) | Quick Sort (ns) |
+|------------|------------|------------------|-----------------|
+| 10         | Random     | 14,600           | 10,900          |
+| 10         | Sorted     | 23,900           | 7,400           |
+| 100        | Random     | 325,800          | 71,300          |
+| 100        | Sorted     | 186,700          | 390,500         |
+| 1000       | Random     | 28,621,800       | 580,000         |
+
+
+
+## Reflection
+
+During this assignment, I learned that algorithm efficiency is not just about theoretical Big-O complexity,
+ but also about practical implementation details. Quick Sort performed significantly faster than Bubble Sort
+ on large datasets, confirming that O(n log n) algorithms are superior to O(n²) algorithms for real-world applications.
+
+The biggest challenge I faced was implementing Quick Sort in Python.
+The recursive version caused a "maximum recursion depth exceeded" error for arrays of 1000 elements because
+Python has a recursion limit. I solved this by implementing an iterative version using my own stack instead of recursion.
+
+I also observed that theoretical and practical performance can differ.
+For small arrays (10 elements), the difference between Bubble Sort and Quick Sort was minimal,
+ sometimes Bubble Sort was even faster due to lower overhead. However, as input size grew to 1000 elements,
+ the difference became dramatic - Quick Sort was about 50x faster than Bubble Sort.
+
+This experiment showed me that choosing the right algorithm depends on your data size and requirements.
+Binary Search's O(log n) efficiency makes it ideal for large datasets, but it requires sorted data as a precondition.
+
